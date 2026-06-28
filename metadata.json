@@ -1,0 +1,6 @@
+{
+  "name": "Murugantravels",
+  "description": "A premium, modern, and mobile-friendly tour and travel portal for Murugantravels. Features comprehensive curated tour packages, specialized South Indian and temple pilgrimage packages, instant search/filtering, and interactive booking with direct WhatsApp integration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
