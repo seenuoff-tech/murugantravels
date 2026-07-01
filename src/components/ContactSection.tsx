@@ -37,7 +37,7 @@ export default function ContactSection() {
 *My Message*: ${formData.message}`;
 
     const encodedMessage = encodeURIComponent(whatsappMessage);
-    window.open(`https://wa.me/919876543210?text=${encodedMessage}`, "_blank");
+    window.open(`https://wa.me/919884845077?text=${encodedMessage}`, "_blank");
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -70,7 +70,7 @@ export default function ContactSection() {
         
         {/* Contact Header */}
         <div className="flex flex-col items-center text-center mb-12 space-y-2">
-          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded">
+          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-50 px-2.5 py-0.5 rounded">
             Quick Booking & Service Desk
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">
@@ -98,7 +98,7 @@ export default function ContactSection() {
                   <div>
                     <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Office Address</h4>
                     <p className="text-xs mt-1 leading-relaxed text-slate-200">
-                      45A, Marudhamalai Main Road, Opp. Marudhamalai Devasthanam Entrance Gate, Coimbatore, Tamil Nadu - 641046
+                      Mahaliamman Kovil Street, 50/3, Avinashi Rd, Rangasamy Gounden Pudur, Coimbatore, Tamil Nadu 641062
                     </p>
                   </div>
                 </div>
@@ -108,7 +108,7 @@ export default function ContactSection() {
                   <div>
                     <h4 className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Phone & Hotline</h4>
                     <p className="text-xs mt-1 text-slate-200">
-                      <a href="tel:+919876543210" className="hover:underline font-bold text-white">+91 98765 43210</a>
+                      <a href="tel:+919884845077" className="hover:underline font-bold text-white">+91 98848 45077</a>
                     </p>
                     <p className="text-[10px] text-slate-500 mt-0.5">Landline Desk: +91 422 2894567</p>
                   </div>
@@ -146,7 +146,7 @@ export default function ContactSection() {
                   </div>
                 </div>
                 <a
-                  href="https://wa.me/919876543210?text=Hi%20Murugan%20Travels%2C%20I'm%20looking%20to%20book%20a%20private%20cab%20package."
+                  href="https://wa.me/919884845077?text=Hi%20Murugan%20Travels%2C%20I'm%20looking%20to%20book%20a%20private%20cab%20package."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="rounded bg-green-600 hover:bg-green-700 px-4 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white transition-colors"
@@ -173,7 +173,7 @@ export default function ContactSection() {
           <div className="lg:col-span-7 bg-white rounded-lg p-6 sm:p-8 border border-slate-200 shadow-none flex flex-col justify-between">
             {submitted ? (
               <div className="flex flex-col items-center justify-center py-12 text-center h-full space-y-4">
-                <div className="h-12 w-12 bg-blue-50 border border-blue-100 text-blue-900 rounded flex items-center justify-center">
+                <div className="h-12 w-12 bg-green-50 border border-green-100 text-green-900 rounded flex items-center justify-center">
                   <CheckCircle2 className="h-6 w-6" />
                 </div>
                 <h3 className="font-sans text-lg font-bold text-slate-900 uppercase tracking-wider">Enquiry Submitted</h3>
@@ -229,7 +229,7 @@ export default function ContactSection() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="e.g., Ramesh Kumar"
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white transition-all"
                     />
                   </div>
 
@@ -241,8 +241,8 @@ export default function ContactSection() {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="e.g., +91 98765 43210"
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+                      placeholder="e.g., +91 98848 45077"
+                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white transition-all"
                     />
                   </div>
                 </div>
@@ -257,7 +257,7 @@ export default function ContactSection() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="e.g., ramesh@gmail.com"
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white transition-all"
                     />
                   </div>
 
@@ -267,7 +267,7 @@ export default function ContactSection() {
                       name="packageType"
                       value={formData.packageType}
                       onChange={handleChange}
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white cursor-pointer"
+                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white cursor-pointer"
                     >
                       <option value="Standard Vacation">Holiday Packages (1 to 8 Days)</option>
                       <option value="Navagraha Spiritual">Navagraha Temple Circuit</option>
@@ -288,7 +288,7 @@ export default function ContactSection() {
                       value={formData.packageName}
                       onChange={handleChange}
                       placeholder="e.g., Kodaikanal escape / Navagraha Tour"
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white transition-all"
                     />
                   </div>
 
@@ -299,7 +299,7 @@ export default function ContactSection() {
                       name="date"
                       value={formData.date}
                       onChange={handleChange}
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white cursor-pointer"
+                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-700 font-bold focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white cursor-pointer"
                     />
                   </div>
                 </div>
@@ -315,8 +315,8 @@ export default function ContactSection() {
                         onClick={() => setFormData((prev) => ({ ...prev, passengers: typeof num === "number" ? num : 8 }))}
                         className={`flex-1 rounded py-1.5 text-xs font-bold transition-all border cursor-pointer ${
                           (formData.passengers === num || (num === "8+" && formData.passengers >= 8))
-                            ? "bg-blue-900 border-blue-900 text-white"
-                            : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+                            ? "bg-green-900 border-green-900 text-white"
+                            : "bg-white border-slate-200 text-slate-600 hover:border-green-900 hover:text-green-900"
                         }`}
                       >
                         {num}
@@ -334,7 +334,7 @@ export default function ContactSection() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell us about special requirements (e.g. wheelchair, 4-star hotels, vegetarian breakfast, airport pickup...)"
-                    className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white placeholder-slate-400 transition-all"
+                    className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-green-900 focus:bg-white placeholder-slate-400 transition-all"
                   />
                 </div>
 
@@ -342,7 +342,7 @@ export default function ContactSection() {
                 <div className="pt-2">
                   <button
                     type="submit"
-                    className="w-full rounded bg-orange-600 hover:bg-orange-700 font-bold text-xs tracking-wider text-white py-3 px-6 uppercase shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                    className="w-full rounded bg-yellow-400 hover:bg-yellow-500 text-slate-900 font-bold text-xs tracking-wider  py-3 px-6 uppercase shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
                   >
                     <span>Submit Enquiry slip</span>
                     <Send className="h-3.5 w-3.5" />

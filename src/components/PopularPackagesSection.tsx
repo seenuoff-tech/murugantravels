@@ -1,4 +1,5 @@
 import React, { useRef, useEffect } from 'react';
+import { motion } from "motion/react";
 import { Star, Clock, Users, Car, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const POPULAR_PACKAGES = [
@@ -84,7 +85,7 @@ const POPULAR_PACKAGES = [
   }
 ];
 
-export default function PopularPackagesSection({ onBookNow }: { onBookNow: (pkg: { type: "standard"; name: string; id: string }) => void }) {
+export default function PopularPackagesSection({ onBookNow }: { onBookNow: (pkg: { type: "standard"; name: string; id: string ; price?: number | string}) => void }) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const scroll = (direction: 'left' | 'right') => {
@@ -149,8 +150,12 @@ export default function PopularPackagesSection({ onBookNow }: { onBookNow: (pkg:
             className="flex gap-6 lg:gap-8 overflow-x-auto pb-8 pt-4 px-4 sm:px-0 snap-x snap-mandatory"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {POPULAR_PACKAGES.map((pkg) => (
-              <div 
+            {POPULAR_PACKAGES.map((pkg, index) => (
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
                 key={pkg.id} 
                 className="w-[85vw] sm:w-[340px] lg:w-[380px] snap-start bg-white rounded-[24px] overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 border border-slate-100 flex flex-col h-full group shrink-0"
               >
@@ -189,14 +194,14 @@ export default function PopularPackagesSection({ onBookNow }: { onBookNow: (pkg:
                       <div className="text-[10px] text-slate-400 mt-0.5">/ Per Packages</div>
                     </div>
                     <button 
-                      onClick={() => onBookNow({ type: 'standard', name: pkg.title, id: pkg.id })}
+                      onClick={() => onBookNow({ type: 'standard', name: pkg.title, id: pkg.id , price: pkg.price })}
                       className="bg-[#F3F4F6] hover:bg-[#E5E7EB] text-slate-800 text-xs font-bold px-5 py-2.5 rounded-xl transition-colors cursor-pointer"
                     >
                       Book Now
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
           

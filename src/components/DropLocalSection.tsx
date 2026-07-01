@@ -7,7 +7,7 @@ const crystaImg = "/img/innovacrysta.jpg";
 const innovaImg = "/img/toyotainnova.png";
 
 interface DropLocalSectionProps {
-  onBookNow: (pkg: { type: "drop-local"; name: string; id: string }) => void;
+  onBookNow: (pkg: { type: "drop-local"; name: string; id: string ; price?: number | string}) => void;
 }
 
 const DROP_LOCAL_CARS = [
@@ -58,7 +58,7 @@ export default function DropLocalSection({ onBookNow }: DropLocalSectionProps) {
           {DROP_LOCAL_CARS.map((car) => (
             <div
               key={car.id}
-              className="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 border border-slate-100 hover:border-blue-100 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.15)] hover:-translate-y-2"
+              className="group flex flex-col overflow-hidden rounded-2xl bg-white transition-all duration-500 border border-slate-100 hover:border-green-100 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.15)] hover:-translate-y-2"
             >
               {/* Image Section */}
               <div className="relative h-56 bg-white p-4 flex items-center justify-center border-b border-slate-100">
@@ -110,7 +110,7 @@ export default function DropLocalSection({ onBookNow }: DropLocalSectionProps) {
                 {/* Footer Section */}
                 <div className="pt-4 mt-2 flex items-center justify-start">
                   <button
-                    onClick={() => onBookNow({ type: "drop-local", name: car.name, id: car.id })}
+                    onClick={() => onBookNow({ type: "drop-local", name: car.name, id: car.id , price: car.price })}
                     className="w-auto rounded-full bg-slate-50 hover:bg-slate-100 border border-slate-200 px-6 py-2 text-[11px] font-bold text-slate-800 transition-all cursor-pointer"
                   >
                     Book Now

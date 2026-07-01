@@ -4,6 +4,7 @@
  */
 
 import React, { useState } from "react";
+import { motion } from "motion/react";
 import { TEMPLE_PACKAGES } from "../data/packages";
 import { TemplePackage } from "../types";
 import { Sparkles, MapPin, Milestone, ArrowRight, Star, Heart, CheckCircle2 } from "lucide-react";
@@ -32,7 +33,7 @@ export default function TempleSection({ onEnquiry }: TempleSectionProps) {
         
         {/* Spiritual Section Header */}
         <div className="flex flex-col items-center text-center mb-12 space-y-2">
-          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded">
+          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-50 px-2.5 py-0.5 rounded">
             Sacred Darshan Gateways
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">
@@ -52,8 +53,8 @@ export default function TempleSection({ onEnquiry }: TempleSectionProps) {
               onClick={() => setActiveSubcategory(sub.id)}
               className={`rounded px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all border ${
                 activeSubcategory === sub.id
-                  ? "bg-blue-900 border-blue-900 text-white shadow-none"
-                  : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+                  ? "bg-green-900 border-green-900 text-white shadow-none"
+                  : "bg-white border-slate-200 text-slate-600 hover:border-green-900 hover:text-green-900"
               }`}
             >
               {sub.label}
@@ -64,7 +65,11 @@ export default function TempleSection({ onEnquiry }: TempleSectionProps) {
         {/* Traditional Temple Cards Grid */}
         <div className="space-y-12">
           {filteredTemples.map((pkg, idx) => (
-            <div
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
               key={pkg.id}
               className={`flex flex-col lg:flex-row items-stretch rounded-lg overflow-hidden border border-slate-200 bg-white hover:border-slate-400 hover:shadow-sm transition-all ${
                 idx % 2 === 1 ? "lg:flex-row-reverse" : ""
@@ -170,7 +175,7 @@ export default function TempleSection({ onEnquiry }: TempleSectionProps) {
                     </a>
                     <button
                       onClick={() => onEnquiry({ type: "temple", name: pkg.name, id: pkg.id })}
-                      className="rounded bg-orange-600 hover:bg-orange-700 px-5 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all flex items-center gap-1 cursor-pointer"
+                      className="rounded bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-5 py-2 text-xs font-bold uppercase tracking-wider  shadow-sm transition-all flex items-center gap-1 cursor-pointer"
                       id={`temple-enquire-${pkg.id}`}
                     >
                       <span>Reserve</span>
@@ -179,7 +184,7 @@ export default function TempleSection({ onEnquiry }: TempleSectionProps) {
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

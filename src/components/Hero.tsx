@@ -62,7 +62,7 @@ export default function Hero({ onSearch, setCurrentView }: HeroProps) {
           <h1 className="font-sans text-4xl sm:text-5xl md:text-6xl font-normal tracking-tight text-white leading-[1.1]">
             Curated travel <br className="hidden md:block" />
             across the misty hills of <br />
-            <span className="font-semibold text-orange-400 font-serif italic">Ooty & Kodaikanal</span>
+            <span className="font-semibold text-orange-400 font-serif italic">Ooty- kodai- munnar- mysore- kerala</span>
           </h1>
           
           <p className="max-w-2xl text-sm sm:text-base text-slate-200 leading-relaxed font-normal">
@@ -107,7 +107,7 @@ export default function Hero({ onSearch, setCurrentView }: HeroProps) {
             {/* Submit CTA */}
             <button
               type="submit"
-              className="w-full sm:w-auto px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold text-sm uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-3 bg-yellow-400 hover:bg-yellow-500 text-slate-900  font-bold text-sm uppercase tracking-wider rounded transition-colors flex items-center justify-center gap-2 cursor-pointer"
             >
               <Search className="h-4 w-4" />
               <span>Search</span>

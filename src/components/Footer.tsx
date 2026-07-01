@@ -77,7 +77,7 @@ export default function Footer({ setCurrentView, setPolicyTab }: FooterProps) {
                 <Youtube className="h-4 w-4" />
               </a>
               <a
-                href="https://wa.me/919876543210"
+                href="https://wa.me/919884845077"
                 aria-label="WhatsApp live contact number"
                 target="_blank"
                 rel="noreferrer"
@@ -152,11 +152,11 @@ export default function Footer({ setCurrentView, setPolicyTab }: FooterProps) {
             <div className="space-y-2.5 text-stone-400">
               <div className="flex items-start gap-2">
                 <MapPin className="h-4 w-4 text-orange-500 flex-shrink-0 mt-0.5" />
-                <span className="leading-relaxed">Marudhamalai Main Road, Opp. Gate, Coimbatore, TN - 641046</span>
+                <span className="leading-relaxed">Mahaliamman Kovil Street, 50/3, Avinashi Rd, Rangasamy Gounden Pudur, Coimbatore, Tamil Nadu 641062</span>
               </div>
               <div className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-orange-500 flex-shrink-0" />
-                <a href="tel:+919876543210" className="text-white hover:underline font-bold">+91 98765 43210</a>
+                <a href="tel:+919884845077" className="text-white hover:underline font-bold">+91 98848 45077</a>
               </div>
               <div className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-orange-500 flex-shrink-0" />

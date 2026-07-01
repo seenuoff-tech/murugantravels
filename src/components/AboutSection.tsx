@@ -97,7 +97,7 @@ export default function AboutSection() {
 
           {/* Narrative content block */}
           <div className="flex flex-col justify-center space-y-4">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded mr-auto">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-50 px-2.5 py-0.5 rounded mr-auto">
               The Murugan Chronicle
             </span>
             <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">
@@ -117,7 +117,7 @@ export default function AboutSection() {
             {/* Quick Core Mission / Vision Pillars */}
             <div className="mt-6 grid gap-4 sm:grid-cols-2 font-sans">
               <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-4">
-                <div className="inline-flex h-8 w-8 items-center justify-center rounded bg-blue-50 border border-blue-100 text-blue-900 mb-2">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded bg-green-50 border border-green-100 text-green-900 mb-2">
                   <Heart className="h-4 w-4" />
                 </div>
                 <h4 className="text-xs font-bold text-slate-850 uppercase tracking-wider">Our Mission</h4>
@@ -127,7 +127,7 @@ export default function AboutSection() {
               </div>
 
               <div className="rounded-lg border border-slate-200 bg-slate-50/50 p-4">
-                <div className="inline-flex h-8 w-8 items-center justify-center rounded bg-blue-50 border border-blue-100 text-blue-900 mb-2">
+                <div className="inline-flex h-8 w-8 items-center justify-center rounded bg-green-50 border border-green-100 text-green-900 mb-2">
                   <Eye className="h-4 w-4" />
                 </div>
                 <h4 className="text-xs font-bold text-slate-850 uppercase tracking-wider">Our Vision</h4>
@@ -143,7 +143,7 @@ export default function AboutSection() {
         <div className="mt-20 border-y border-slate-200 py-10 grid grid-cols-2 lg:grid-cols-4 gap-8">
           {stats.map((stat, idx) => (
             <div key={idx} className="flex flex-col items-center text-center font-sans">
-              <span className="text-3xl font-light text-blue-900">
+              <span className="text-3xl font-light text-green-900">
                 {stat.value}
               </span>
               <span className="mt-1 text-[9px] font-bold text-slate-400 uppercase tracking-widest font-sans">
@@ -156,7 +156,7 @@ export default function AboutSection() {
         {/* Deep Trust Details Why Us */}
         <div className="mt-20">
           <div className="text-center mb-12 max-w-2xl mx-auto space-y-1">
-            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded">
+            <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-50 px-2.5 py-0.5 rounded">
               Primacy & Trust
             </span>
             <h3 className="text-xl sm:text-2xl font-normal text-slate-900">
@@ -192,7 +192,7 @@ export default function AboutSection() {
         {/* Trustindex Google Reviews Widget */}
         <div className="mt-24 border-t border-slate-200 pt-16">
            <div className="text-center mb-10">
-             <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded mb-2">
+             <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-50 px-2.5 py-0.5 rounded mb-2">
                Verified Experiences
              </span>
              <h3 className="text-2xl font-bold text-slate-900">What Our Travelers Say</h3>

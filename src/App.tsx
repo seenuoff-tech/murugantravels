@@ -29,6 +29,9 @@ import SixDayPackagesSection from "./components/SixDayPackagesSection";
 import SevenDayPackagesSection from "./components/SevenDayPackagesSection";
 import EightDayPackagesSection from "./components/EightDayPackagesSection";
 import PackageDetailSection from "./components/PackageDetailSection";
+import NavagrahaPackagesSection from "./components/NavagrahaPackagesSection";
+import CoimbatoreTemplePackagesSection from "./components/CoimbatoreTemplePackagesSection";
+import PilgrimagePackagesSection from "./components/PilgrimagePackagesSection";
 import { MessageCircle, Phone, ArrowUp } from "lucide-react";
 
 const WhatsAppIcon = ({ className = "w-5 h-5" }) => (
@@ -68,9 +71,10 @@ export default function App() {
     type: "standard" | "temple" | "local" | "outstation" | "outstation-km" | "drop-outstation" | "drop-km" | "drop-local" | "one-day-package" | "package-car";
     name: string;
     id: string;
+    price?: number | string;
   } | null>(null);
 
-  const handleBookNowTrigger = (pkg: { type: "standard" | "temple" | "local" | "outstation" | "outstation-km" | "drop-outstation" | "drop-km" | "drop-local" | "one-day-package" | "package-car"; name: string; id: string }) => {
+  const handleBookNowTrigger = (pkg: { type: "standard" | "temple" | "local" | "outstation" | "outstation-km" | "drop-outstation" | "drop-km" | "drop-local" | "one-day-package" | "package-car"; name: string; id: string; price?: number | string }) => {
     setSelectedBookingPkg(pkg);
     setIsBookingOpen(true);
   };
@@ -115,6 +119,27 @@ export default function App() {
         {currentView === "temple-tours" && (
           <TempleSection
             onEnquiry={handleBookNowTrigger}
+          />
+        )}
+
+        {currentView === "temple-navagraha" && (
+          <NavagrahaPackagesSection
+            onBookNow={handleBookNowTrigger}
+            onViewPackage={(id) => setCurrentView(`package-detail-${id}`)}
+          />
+        )}
+
+        {currentView === "temple-coimbatore" && (
+          <CoimbatoreTemplePackagesSection
+            onBookNow={handleBookNowTrigger}
+            onViewPackage={(id) => setCurrentView(`package-detail-${id}`)}
+          />
+        )}
+
+        {currentView === "temple-pilgrimage" && (
+          <PilgrimagePackagesSection
+            onBookNow={handleBookNowTrigger}
+            onViewPackage={(id) => setCurrentView(`package-detail-${id}`)}
           />
         )}
 
@@ -204,9 +229,9 @@ export default function App() {
       <div className="fixed bottom-6 left-6 z-40 flex flex-col gap-3" id="floating-contact-buttons">
         {/* Call Floating Hotlink */}
         <a
-          href="tel:+919876543210"
+          href="tel:+919884845077"
           aria-label="Call us link"
-          className="relative group h-14 w-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-105"
+          className="relative group h-14 w-14 rounded-full bg-green-600 hover:bg-green-700 text-white flex items-center justify-center shadow-2xl transition-all duration-300 hover:scale-105"
         >
           <Phone className="h-6 w-6 fill-current" />
           
@@ -218,7 +243,7 @@ export default function App() {
 
         {/* WhatsApp Floating Hotlink */}
         <a
-          href="https://wa.me/919876543210?text=Hi%20Murugan%20Travels%20Support!%20I'm%20visiting%20your%2520website%20and%20looking%20for%20a%20tour%20pricing."
+          href="https://wa.me/919884845077?text=Hi%20Murugan%20Travels%20Support!%20I'm%20visiting%20your%2520website%20and%20looking%20for%20a%20tour%20pricing."
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Contact us on WhatsApp link"

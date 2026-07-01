@@ -1,4 +1,5 @@
 import React from "react";
+import { motion } from "motion/react";
 import { Star, MapPin, Car } from "lucide-react";
 import { TOUR_PACKAGES } from "../data/packages";
 
@@ -23,7 +24,7 @@ const EIGHT_DAY_PACKAGES = [
 ];
 
 interface EightDayPackagesSectionProps {
-  onBookNow: (pkg: { type: "one-day-package"; name: string; id: string }) => void;
+  onBookNow: (pkg: { type: "one-day-package"; name: string; id: string ; price?: number | string}) => void;
   onViewPackage: (id: string) => void;
 }
 
@@ -34,7 +35,7 @@ export default function EightDayPackagesSection({ onBookNow, onViewPackage }: Ei
       {/* Decorative Background Pattern */}
       <div className="absolute inset-0 z-0 opacity-40 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(150,180,250,0.15) 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
       <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute w-[200%] h-[200%] top-[-50%] left-[-50%] opacity-10 stroke-blue-300 fill-none" strokeWidth="0.2">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute w-[200%] h-[200%] top-[-50%] left-[-50%] opacity-10 stroke-green-300 fill-none" strokeWidth="0.2">
            <path d="M0,50 Q25,30 50,50 T100,50 T150,50 T200,50 M0,60 Q25,40 50,60 T100,60 T150,60 T200,60 M0,70 Q25,50 50,70 T100,70 T150,70 T200,70 M0,40 Q25,20 50,40 T100,40 T150,40 T200,40" />
         </svg>
       </div>
@@ -53,8 +54,12 @@ export default function EightDayPackagesSection({ onBookNow, onViewPackage }: Ei
 
         {/* Packages Grid */}
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 mt-8">
-          {EIGHT_DAY_PACKAGES.map((pkg) => (
-            <div
+          {EIGHT_DAY_PACKAGES.map((pkg, index) => (
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
               key={pkg.id}
               className="group flex flex-col overflow-visible rounded-3xl bg-white shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] hover:shadow-xl transition-all duration-300 border border-slate-100"
             >
@@ -120,7 +125,7 @@ export default function EightDayPackagesSection({ onBookNow, onViewPackage }: Ei
                 </div>
 
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

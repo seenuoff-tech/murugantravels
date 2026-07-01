@@ -1,40 +1,49 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
 import React, { useState, useEffect } from "react";
-import { X, MessageCircle, Send, CheckCircle } from "lucide-react";
-import { ContactFormInput } from "../types";
+import { X, CheckCircle } from "lucide-react";
+import { useRazorpay, RazorpayOrderOptions } from "react-razorpay";
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
-  selectedPackage: { type: "standard" | "temple" | "local" | "outstation" | "outstation-km" | "drop-outstation" | "drop-km" | "drop-local" | "one-day-package" | "package-car"; name: string; id: string } | null;
+  selectedPackage: { type: string; name: string; id: string; price?: number | string } | null;
 }
 
 export default function BookingModal({ isOpen, onClose, selectedPackage }: BookingModalProps) {
-  const [formData, setFormData] = useState<ContactFormInput>({
+  const [formData, setFormData] = useState({
     name: "",
     email: "",
     phone: "",
-    packageName: "",
-    packageType: "Standard Vacation",
-    date: "",
-    passengers: 2,
-    message: "",
+    pickupDate: "",
+    pickupTime: "",
+    adults: "12",
+    children: "0",
+    pickupLocation: "",
+    dropLocation: "",
+    state: "Tamil Nadu",
   });
-  const [vehicle, setVehicle] = useState("A/C Sedan (4 Seater)");
+  
+  const [paymentTo, setPaymentTo] = useState<"driver" | "office">("driver");
+  const [paymentType, setPaymentType] = useState<"full" | "partial">("full");
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const { Razorpay } = useRazorpay();
+
+  const [packageCost, setPackageCost] = useState(0);
+  const gstAmount = Math.round(packageCost * 0.05 * 100) / 100;
+  const totalAmount = packageCost + gstAmount;
+  const payableAmount = paymentType === "full" ? totalAmount : Math.round(totalAmount * 0.20 * 100) / 100;
 
   useEffect(() => {
     if (selectedPackage) {
-      setFormData((prev) => ({
-        ...prev,
-        packageName: selectedPackage.name,
-        packageType: selectedPackage.type === "temple" ? "Spiritual Pilgrimage" : selectedPackage.type === "local" ? "Local Hourly Rental" : selectedPackage.type === "outstation" ? "Outstation Day Trip" : selectedPackage.type === "outstation-km" ? "Outstation KM Trip" : selectedPackage.type === "drop-outstation" ? "One Way Drop Fixed" : selectedPackage.type === "drop-km" ? "One Way Drop KM" : selectedPackage.type === "drop-local" ? "Local Drop Fixed" : selectedPackage.type === "one-day-package" ? "One Day Tour Package" : selectedPackage.type === "package-car" ? "Package Car Booking" : "Standard Holiday",
-      }));
+      let price = 0;
+      if (selectedPackage.price) {
+        if (typeof selectedPackage.price === 'string') {
+          price = parseInt(selectedPackage.price.replace(/[^0-9]/g, ''), 10) || 0;
+        } else {
+          price = selectedPackage.price;
+        }
+      }
+      setPackageCost(price);
       setSubmitted(false);
       setErrorMessage("");
     }
@@ -48,244 +57,318 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
     if (errorMessage) setErrorMessage("");
   };
 
-  const handleWhatsAppRedirect = () => {
-    const formattedMsg = `Hi Murugan Travels! I want to confirm my quick booking:
-*Tour Package*: ${formData.packageName}
-*Category*: ${formData.packageType}
-*My Name*: ${formData.name}
-*My Phone*: ${formData.phone}
-*Email*: ${formData.email || "Not specified"}
-*Target Date*: ${formData.date || "To be decided"}
-*Adult Counts*: ${formData.passengers}
-*Preferred Car*: ${vehicle}
-*Special Notes*: ${formData.message || "None"}`;
-
-    const encoded = encodeURIComponent(formattedMsg);
-    window.open(`https://wa.me/919876543210?text=${encoded}`, "_blank");
-  };
-
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.phone) {
-      setErrorMessage("Please enter both your name and WhatsApp contact number.");
+      setErrorMessage("Please enter both your name and Phone number.");
       return;
     }
-    setSubmitted(true);
+
+    if (payableAmount > 0 && Razorpay) {
+      const options: any = {
+        key: "rzp_test_YOUR_KEY_HERE",
+        amount: Math.round(payableAmount * 100), // Amount in paise
+        currency: "INR",
+        name: "Murugan Travels",
+        description: `Booking: ${selectedPackage.name}`,
+        handler: (response: any) => {
+          console.log("Payment Successful", response);
+          setSubmitted(true);
+        },
+        prefill: {
+          name: formData.name,
+          contact: formData.phone,
+          email: formData.email,
+        },
+        theme: {
+          color: "#000000",
+        },
+      };
+
+      const rzp = new Razorpay(options);
+      rzp.on("payment.failed", function () {
+        setErrorMessage("Payment failed. Please try again.");
+      });
+      rzp.open();
+    } else {
+      setSubmitted(true);
+    }
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/40 backdrop-blur-sm" id="booking-modal-overlay">
-      
-      {/* Modal Card wrapper */}
-      <div className="relative w-full max-w-md overflow-hidden rounded-lg bg-white shadow-lg border border-slate-200 flex flex-col max-h-[90vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/50 backdrop-blur-sm overflow-y-auto">
+      <div className="relative w-full max-w-4xl bg-white shadow-2xl rounded-xl my-auto flex flex-col font-sans">
         
-        {/* Header line */}
-        <div className="flex items-center justify-between border-b border-slate-150 px-5 py-4 font-sans">
-          <div className="space-y-0.5">
-            <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wider">
-              {submitted ? "Booking Received!" : "Reserve Your Curated Tour"}
-            </h3>
-            <p className="text-[9px] text-stone-400 uppercase tracking-widest font-sans">
-              Direct Agency Reservation Desk
-            </p>
-          </div>
+        {/* Header */}
+        <div className="flex items-center justify-between px-6 sm:px-8 py-5">
+          <h2 className="text-2xl font-bold text-gray-900 tracking-tight">Package Information</h2>
           <button
             onClick={onClose}
-            className="rounded p-1 text-stone-400 hover:text-stone-900 transition-colors"
-            id="close-modal-btn"
+            className="p-2 text-gray-400 hover:text-gray-800 hover:bg-gray-100 rounded-full transition-colors"
           >
-            <X className="h-4.5 w-4.5" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
-        {/* Scrollable Form Body content */}
-        <div className="overflow-y-auto p-5 flex-1">
+        <div className="px-6 sm:px-8 pb-8 overflow-y-auto max-h-[80vh]">
           {submitted ? (
-            <div className="flex flex-col items-center text-center py-6 space-y-4 font-sans">
-              <div className="h-10 w-10 bg-blue-50 border border-blue-100 text-blue-900 rounded flex items-center justify-center">
-                <CheckCircle className="h-5 w-5" />
+            <div className="flex flex-col items-center text-center py-12 space-y-4">
+              <div className="h-16 w-16 bg-green-50 border border-green-100 text-green-600 rounded-full flex items-center justify-center mb-2">
+                <CheckCircle className="h-8 w-8" />
               </div>
-              <h4 className="text-sm font-bold text-slate-900 uppercase tracking-wider">Inquiry Recorded</h4>
-              <p className="text-xs text-slate-500 max-w-xs leading-relaxed font-sans">
-                Thank you **{formData.name}**! Your request for **{formData.packageName}** is registered by Murugan Travels. 
+              <h4 className="text-2xl font-bold text-gray-900">Booking Confirmed!</h4>
+              <p className="text-gray-500 max-w-md">
+                Thank you {formData.name}. Your booking for <strong>{selectedPackage.name}</strong> has been received. We will contact you shortly.
               </p>
-
-              <div className="rounded border border-slate-200 bg-slate-50 p-4 text-left w-full space-y-2.5">
-                <span className="text-[9px] font-bold uppercase tracking-widest text-slate-800 block font-sans">
-                  10-Second Confirmation Sync
-                </span>
-                <p className="text-[10px] text-slate-500 leading-normal">
-                  Instantly sync this exact inquiry to our WhatsApp line! This skips email cues and coordinates your private driver immediately.
-                </p>
-                <button
-                  onClick={handleWhatsAppRedirect}
-                  className="w-full rounded bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-                  id="modal-success-whatsapp"
-                >
-                  <MessageCircle className="h-4 w-4 fill-current" />
-                  <span>Send to WhatsApp</span>
-                </button>
-              </div>
-
               <button
                 onClick={onClose}
-                className="text-xs text-stone-400 hover:text-stone-900 underline font-sans cursor-pointer"
+                className="mt-6 bg-black text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors"
               >
-                Close Booking Overlay
+                Close
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 font-sans">
+            <form onSubmit={handleSubmit} className="space-y-8">
               
               {errorMessage && (
-                <div className="p-3 bg-red-50 text-red-700 border border-red-200 rounded text-xs font-semibold">
+                <div className="p-4 bg-red-50 text-red-700 border border-red-200 rounded-lg text-sm font-medium">
                   {errorMessage}
                 </div>
               )}
 
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-stone-400 mb-1">
-                  Selected Destination / Package
-                </label>
-                <input
-                  type="text"
-                  name="packageName"
-                  disabled
-                  value={formData.packageName}
-                  className="w-full rounded border border-stone-150 bg-stone-50 px-3 py-2 text-xs font-bold text-stone-700"
-                />
-              </div>
-
-              {/* Passenger and date grids */}
-              <div className="grid grid-cols-2 gap-3">
-                 <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                    No. of Adults *
-                  </label>
-                  <input
-                    type="number"
-                    name="passengers"
-                    required
-                    min={1}
-                    max={50}
-                    value={formData.passengers}
-                    onChange={handleChange}
-                    className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+              {/* Top Section: Image & Table */}
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start pt-2">
+                <div className="w-full aspect-[16/9] lg:aspect-[4/3] rounded-sm overflow-hidden bg-gray-100 border border-gray-200">
+                  {/* Placeholder image resembling Ooty lake */}
+                  <img 
+                    src="/img/ooty.jpg" 
+                    alt={selectedPackage.name} 
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                       (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1596895111956-bf1cf0599ce5?q=80&w=800&auto=format&fit=crop';
+                    }}
                   />
                 </div>
 
-                <div>
-                  <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                    Planned Date
-                  </label>
+                <div className="flex flex-col">
+                  <h3 className="text-[17px] font-bold text-gray-900 mb-4 text-center lg:text-right">{selectedPackage.name}</h3>
+                  <div className="border border-gray-200 rounded-sm overflow-hidden text-xs">
+                    <div className="grid grid-cols-[1fr_1fr] border-b border-gray-200">
+                      <div className="p-3 text-gray-600 border-r border-gray-200">Vehicle Name</div>
+                      <div className="p-3 text-gray-900 uppercase">TRAVELLER 12 SEATER</div>
+                    </div>
+                    <div className="grid grid-cols-[1fr_1fr] border-b border-gray-200">
+                      <div className="p-3 text-gray-600 border-r border-gray-200">Seats</div>
+                      <div className="p-3 text-gray-900">12 + 1</div>
+                    </div>
+                    <div className="grid grid-cols-[1fr_1fr] border-b border-gray-200">
+                      <div className="p-3 text-gray-600 border-r border-gray-200">Package Cost</div>
+                      <div className="p-3 text-gray-900">₹{packageCost.toFixed(2)}</div>
+                    </div>
+                    <div className="grid grid-cols-[1fr_1fr] border-b border-gray-200">
+                      <div className="p-3 text-gray-600 border-r border-gray-200">GST (5%)</div>
+                      <div className="p-3 text-gray-900">₹{gstAmount.toFixed(2)}</div>
+                    </div>
+                    <div className="grid grid-cols-[1fr_1fr]">
+                      <div className="p-3 text-gray-600 border-r border-gray-200">Total Amount</div>
+                      <div className="p-3 text-gray-900">₹{totalAmount.toFixed(2)}</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Form Grid */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
+                <div className="space-y-1.5 md:col-span-2">
+                  <label className="block text-sm font-bold text-gray-900">Name:</label>
+                  <input
+                    type="text"
+                    name="name"
+                    required
+                    value={formData.name}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+                
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Email:</label>
+                  <input
+                    type="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Phone Number:</label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    required
+                    value={formData.phone}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Pickup Date:</label>
                   <input
                     type="date"
-                    name="date"
-                    value={formData.date}
+                    name="pickupDate"
+                    required
+                    value={formData.pickupDate}
                     onChange={handleChange}
-                    className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs text-stone-700 font-bold focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white cursor-pointer transition-all"
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Pickup time</label>
+                  <input
+                    type="time"
+                    name="pickupTime"
+                    value={formData.pickupTime}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Adult:</label>
+                  <input
+                    type="number"
+                    name="adults"
+                    min="1"
+                    value={formData.adults}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Child:</label>
+                  <input
+                    type="number"
+                    name="children"
+                    min="0"
+                    value={formData.children}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
+                  />
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Pickup Location:</label>
+                  <textarea
+                    name="pickupLocation"
+                    rows={2}
+                    value={formData.pickupLocation}
+                    onChange={handleChange}
+                    className="w-full bg-white border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">Drop Locations:</label>
+                  <textarea
+                    name="dropLocation"
+                    rows={2}
+                    value={formData.dropLocation}
+                    onChange={handleChange}
+                    className="w-full bg-white border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all resize-none"
+                  ></textarea>
+                </div>
+
+                <div className="space-y-1.5">
+                  <label className="block text-sm font-bold text-gray-900">State</label>
+                  <input
+                    type="text"
+                    name="state"
+                    value={formData.state}
+                    onChange={handleChange}
+                    className="w-full bg-gray-100/50 border border-gray-200 rounded px-4 py-2 text-gray-700 text-sm focus:outline-none focus:ring-1 focus:ring-black focus:border-black transition-all"
                   />
                 </div>
               </div>
 
-              {/* Ride type selector */}
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                  Preferred Private Transport Cab Category
-                </label>
-                <select
-                  value={vehicle}
-                  onChange={(e) => setVehicle(e.target.value)}
-                  className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-2 text-xs text-stone-700 font-bold focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white cursor-pointer transition-all"
-                >
-                  <option value="A/C Sedan (4 Seater)">A/C Sedan (Etios, Dzire) - 4 Seater</option>
-                  <option value="Premium SUV (7 Seater)">Premium A/C SUV (Ertiga, Triber) - 6-7 Seater</option>
-                  <option value="Luxury Innova Crysta">Luxury Innova Crysta (VIP Choice) - 7 Seater</option>
-                  <option value="Tempo Traveller Coach">Tempo Traveller (Group Choice) - 12-17 Seater</option>
-                </select>
-              </div>
-
-              <div className="border-t border-slate-150 pt-3 space-y-3">
-                <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2 py-0.5 rounded mb-2 font-sans">
-                  Primary Contact Details
-                </span>
+              {/* Payments Section */}
+              <div className="pt-2 space-y-4">
+                <h4 className="font-bold text-gray-900">Payments</h4>
                 
-                <div className="space-y-3">
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                      Your Name *
-                    </label>
-                    <input
-                      type="text"
-                      name="name"
-                      required
-                      placeholder="e.g. Anand Kumar"
-                      value={formData.name}
-                      onChange={handleChange}
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+                <div className="flex gap-6 items-center">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="paymentTo" 
+                      value="driver" 
+                      checked={paymentTo === "driver"} 
+                      onChange={() => setPaymentTo("driver")}
+                      className="w-4 h-4 text-blue-500 focus:ring-blue-500 border-gray-300"
                     />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                      WhatsApp Phone *
-                    </label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      required
-                      placeholder="e.g. +91 99945 12345"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
+                    <span className="text-sm font-bold text-gray-900">Driver</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="paymentTo" 
+                      value="office" 
+                      checked={paymentTo === "office"} 
+                      onChange={() => setPaymentTo("office")}
+                      className="w-4 h-4 text-blue-500 focus:ring-blue-500 border-gray-300"
                     />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                      Email Address (Optional)
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="e.g. anand@gmail.com"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-1 font-sans">
-                      Special Remarks (Optional)
-                    </label>
-                    <textarea
-                      name="message"
-                      rows={2}
-                      placeholder="Need wheelchair access, hotel breakfast preferences..."
-                      value={formData.message}
-                      onChange={handleChange}
-                      className="w-full rounded border border-slate-200 bg-slate-50/50 px-3 py-1.5 text-xs text-stone-800 focus:outline-none focus:ring-1 focus:ring-blue-900 focus:bg-white transition-all"
-                    />
-                  </div>
+                    <span className="text-sm font-bold text-gray-900">Office</span>
+                  </label>
                 </div>
-              </div>
 
-              {/* Submit CTA */}
-              <div className="pt-2">
-                <button
-                  type="submit"
-                  className="w-full rounded bg-orange-600 hover:bg-orange-700 font-bold text-xs tracking-wider uppercase text-white py-2.5 px-6 shadow-sm transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  <span>Submit Booking Request</span>
-                  <Send className="h-3.5 w-3.5" />
-                </button>
+                <div className="flex gap-6 items-center">
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="paymentType" 
+                      value="full" 
+                      checked={paymentType === "full"} 
+                      onChange={() => setPaymentType("full")}
+                      className="w-4 h-4 text-blue-500 focus:ring-blue-500 border-gray-300"
+                    />
+                    <span className="text-sm font-bold text-gray-900">Full Payment</span>
+                  </label>
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input 
+                      type="radio" 
+                      name="paymentType" 
+                      value="partial" 
+                      checked={paymentType === "partial"} 
+                      onChange={() => setPaymentType("partial")}
+                      className="w-4 h-4 text-blue-500 focus:ring-blue-500 border-gray-300"
+                    />
+                    <span className="text-sm font-bold text-gray-900">Off Payment (20%)</span>
+                  </label>
+                </div>
+
+                <div className="space-y-1 pt-2">
+                  <div className="text-2xl font-bold text-gray-900">
+                    Payable Amount ₹{payableAmount.toLocaleString('en-IN', {minimumFractionDigits: 2, maximumFractionDigits: 2})}
+                  </div>
+                  <p className="text-[10px] text-gray-700">* (Payment gateway charges 1.4% applicable)</p>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="submit"
+                    className="bg-black hover:bg-gray-800 text-white font-bold text-xs px-6 py-2.5 rounded-full shadow-md transition-colors"
+                  >
+                    Cab Booking
+                  </button>
+                </div>
               </div>
 
             </form>
           )}
         </div>
-
       </div>
     </div>
   );

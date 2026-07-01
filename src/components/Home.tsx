@@ -17,7 +17,7 @@ import { ArrowRight, Star, Quote, Heart, CheckCircle, Smile, MapPin, Landmark } 
 interface HomeProps {
   setSearchQuery: (query: string) => void;
   setCurrentView: (view: string) => void;
-  onBookNow: (pkg: { type: "standard" | "temple"; name: string; id: string }) => void;
+  onBookNow: (pkg: { type: "standard" | "temple"; name: string; id: string ; price?: number | string}) => void;
 }
 
 export default function Home({ setSearchQuery, setCurrentView, onBookNow }: HomeProps) {
@@ -79,9 +79,9 @@ export default function Home({ setSearchQuery, setCurrentView, onBookNow }: Home
       <GoogleReviewsSection />
 
       {/* 6. Sophisticated & Minimalist Call-To-Action (Soft blue tone, beautifully styled) */}
-      <section className="bg-blue-50/35 py-16 sm:py-20 border-b border-slate-100" id="home-cta-block">
+      <section className="bg-green-50/35 py-16 sm:py-20 border-b border-slate-100" id="home-cta-block">
         <div className="mx-auto max-w-4xl px-4 text-center space-y-6">
-          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-100/50 px-2.5 py-0.5 rounded">Direct Desk Consultation</span>
+          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-100/50 px-2.5 py-0.5 rounded">Direct Desk Consultation</span>
           <h2 className="text-3xl sm:text-4xl font-normal text-slate-900 leading-tight">
             Ready to book your <span className="font-semibold text-orange-600 font-serif italic">curated tour?</span>
           </h2>
@@ -93,12 +93,12 @@ export default function Home({ setSearchQuery, setCurrentView, onBookNow }: Home
           <div className="pt-4 flex flex-wrap justify-center gap-3 font-sans">
             <button
               onClick={() => setCurrentView("contact")}
-              className="rounded bg-orange-600 hover:bg-orange-700 px-6 py-2.5 font-bold text-xs uppercase tracking-wider text-white shadow-sm transition-all cursor-pointer"
+              className="rounded bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-6 py-2.5 font-bold text-xs uppercase tracking-wider  shadow-sm transition-all cursor-pointer"
             >
               Get Free Tour Estimate
             </button>
             <a
-              href="https://wa.me/919876543210?text=Hi%20Murugan%20Travels%20Coimbatore!%20I'm%20interested%20in%20reserving%20a%20curated%20Ooty%20and%2520Kodaikanal%20private%20family%20package."
+              href="https://wa.me/919884845077?text=Hi%20Murugan%20Travels%20Coimbatore!%20I'm%20interested%20in%20reserving%20a%20curated%20Ooty%20and%2520Kodaikanal%20private%20family%20package."
               target="_blank"
               rel="noopener noreferrer"
               className="rounded bg-green-600 hover:bg-green-700 px-6 py-2.5 font-bold text-xs uppercase tracking-wider text-white shadow-sm transition-all flex items-center gap-1.5"

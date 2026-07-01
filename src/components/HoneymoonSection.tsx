@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from "motion/react";
 import { ArrowRight, Heart } from 'lucide-react';
 
 const imgOoty = "/img/ooty.jpg";
@@ -38,7 +39,7 @@ const HONEYMOON_PACKAGES = [
   }
 ];
 
-export default function HoneymoonSection({ onBookNow }: { onBookNow: (pkg: { type: "standard"; name: string; id: string }) => void }) {
+export default function HoneymoonSection({ onBookNow }: { onBookNow: (pkg: { type: "standard"; name: string; id: string ; price?: number | string}) => void }) {
   return (
     <section className="py-20 sm:py-28 bg-[#FAF9F6] border-b border-slate-100 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -60,7 +61,11 @@ export default function HoneymoonSection({ onBookNow }: { onBookNow: (pkg: { typ
         {/* Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {HONEYMOON_PACKAGES.map((pkg, index) => (
-            <div 
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
               key={pkg.id}
               onClick={() => onBookNow({ type: "standard", name: pkg.title, id: pkg.id })}
               className={`group cursor-pointer flex flex-col bg-white rounded-xl overflow-hidden border border-slate-200 shadow-sm hover:shadow-xl transition-all duration-500 ${
@@ -97,7 +102,7 @@ export default function HoneymoonSection({ onBookNow }: { onBookNow: (pkg: { typ
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 

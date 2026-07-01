@@ -26,7 +26,7 @@ const REVIEWS_DATA = [
     content: "Had a fantastic experience with Aircon cabs The driver was punctual, polite, and drove safely. The car was clean and comfortable.",
     rating: 5,
     initial: "S",
-    bgColor: "bg-blue-500"
+    bgColor: "bg-green-500"
   },
   {
     id: 4,

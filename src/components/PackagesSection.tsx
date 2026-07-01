@@ -4,6 +4,7 @@
  */
 
 import React, { useState, useMemo } from "react";
+import { motion } from "motion/react";
 import { TOUR_PACKAGES } from "../data/packages";
 import { TourPackage } from "../types";
 import { Clock, Star, ArrowRight, CornerDownRight, Landmark, Search, CheckCircle, Compass } from "lucide-react";
@@ -11,7 +12,7 @@ import { Clock, Star, ArrowRight, CornerDownRight, Landmark, Search, CheckCircle
 interface PackagesSectionProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
-  onBookNow: (pkg: { type: "standard" | "temple"; name: string; id: string }) => void;
+  onBookNow: (pkg: { type: "standard" | "temple"; name: string; id: string ; price?: number | string}) => void;
 }
 
 export default function PackagesSection({
@@ -55,7 +56,7 @@ export default function PackagesSection({
         
         {/* Header Text */}
         <div className="flex flex-col items-center text-center mb-12 space-y-2">
-          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-blue-900 bg-blue-50 px-2.5 py-0.5 rounded">
+          <span className="inline-block text-[10px] font-bold uppercase tracking-widest text-green-900 bg-green-50 px-2.5 py-0.5 rounded">
             Curated Itineraries
           </span>
           <h2 className="font-sans text-2xl sm:text-3xl font-normal tracking-tight text-slate-900">
@@ -76,8 +77,8 @@ export default function PackagesSection({
                 onClick={() => setActiveTab(cat.id)}
                 className={`flex-shrink-0 rounded px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider transition-all border ${
                   activeTab === cat.id
-                    ? "bg-blue-900 border-blue-900 text-white shadow-none"
-                    : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+                    ? "bg-green-900 border-green-900 text-white shadow-none"
+                    : "bg-white border-slate-200 text-slate-600 hover:border-green-900 hover:text-green-900"
                 }`}
               >
                 {cat.label}
@@ -87,7 +88,7 @@ export default function PackagesSection({
 
           {/* Search notice if active / clear trigger */}
           {searchQuery && (
-            <div className="flex items-center gap-2 rounded bg-blue-50 border border-blue-100 px-3.5 py-1 text-xs text-blue-900 font-sans font-semibold">
+            <div className="flex items-center gap-2 rounded bg-green-50 border border-green-100 px-3.5 py-1 text-xs text-green-900 font-sans font-semibold">
               <span>Showing results for "{searchQuery}"</span>
               <button 
                 onClick={() => setSearchQuery("")} 
@@ -112,7 +113,7 @@ export default function PackagesSection({
                 setActiveTab("All");
                 setSearchQuery("");
               }}
-              className="mt-5 rounded bg-blue-900 px-5 py-2 text-xs font-bold uppercase tracking-widest text-white shadow-sm hover:bg-blue-950 transition-colors"
+              className="mt-5 rounded bg-green-900 px-5 py-2 text-xs font-bold uppercase tracking-widest text-white shadow-sm hover:bg-green-950 transition-colors"
             >
               Reset Filters
             </button>
@@ -120,8 +121,12 @@ export default function PackagesSection({
         ) : (
           /* Cards Grid */
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredPackages.map((pkg) => (
-              <div
+            {filteredPackages.map((pkg, index) => (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
                 key={pkg.id}
                 className="group flex flex-col overflow-hidden rounded-lg bg-white transition-all duration-300 border border-slate-200 hover:border-slate-400 hover:shadow-sm"
                 id={`pkg-card-${pkg.id}`}
@@ -191,15 +196,15 @@ export default function PackagesSection({
                     </div>
 
                     <button
-                      onClick={() => onBookNow({ type: "standard", name: pkg.name, id: pkg.id })}
-                      className="rounded bg-orange-600 hover:bg-orange-700 px-4 py-2 text-xs font-bold uppercase tracking-wider text-white shadow-sm transition-all cursor-pointer"
+                      onClick={() => onBookNow({ type: "standard", name: pkg.name, id: pkg.id , price: pkg.price })}
+                      className="rounded bg-yellow-400 hover:bg-yellow-500 text-slate-900 px-4 py-2 text-xs font-bold uppercase tracking-wider  shadow-sm transition-all cursor-pointer"
                       id={`pkg-book-btn-${pkg.id}`}
                     >
                       Reserve Now
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

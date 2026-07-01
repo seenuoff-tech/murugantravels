@@ -71,7 +71,17 @@ export default function Navbar({
         { id: "pkg-honeymoon", label: "Honey Moon Packages" }
       ]
     },
-    { id: "temple-tours", label: "Temple Tours" },
+    { 
+      id: "temple-packages", 
+      label: "Temple Packages",
+      hasDropdown: true,
+      dropdownItems: [
+        { id: "temple-navagraha", label: "Navagraha Temple Packages" },
+        { id: "temple-coimbatore", label: "Coimbatore Temple Packages" },
+        { id: "temple-pilgrimage", label: "Pilgrimage Tour Packages" },
+        { id: "temple-adventure", label: "Adventure Tour Package" }
+      ]
+    },
     { id: "contact", label: "Contact Us" },
   ];
 
@@ -115,8 +125,8 @@ export default function Navbar({
                   onClick={() => handleNavClick(item.id)}
                   className={`text-[15px] font-medium transition-colors pb-1 cursor-pointer font-heading flex items-center gap-1 ${
                     currentView === item.id
-                      ? (isTransparent ? "text-white border-b-2 border-white" : "text-blue-700 border-b-2 border-blue-700")
-                      : (isTransparent ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-blue-700")
+                      ? (isTransparent ? "text-white border-b-2 border-white" : "text-green-700 border-b-2 border-green-700")
+                      : (isTransparent ? "text-white/80 hover:text-white" : "text-slate-600 hover:text-green-700")
                   }`}
                 >
                   {item.label}
@@ -130,7 +140,7 @@ export default function Navbar({
                       {item.dropdownItems?.map((dropItem, idx) => (
                         <div 
                           key={idx}
-                          className="px-5 py-3.5 text-[14px] text-slate-600 hover:text-blue-700 hover:bg-slate-50 cursor-pointer transition-colors border-b border-slate-50 last:border-0"
+                          className="px-5 py-3.5 text-[14px] text-slate-600 hover:text-green-700 hover:bg-slate-50 cursor-pointer transition-colors border-b border-slate-50 last:border-0"
                           onClick={(e) => {
                             e.stopPropagation();
                             handleNavClick(dropItem.id || item.id);
@@ -186,8 +196,8 @@ export default function Navbar({
                   onClick={() => handleNavClick(item.id)}
                   className={`block w-full text-left rounded px-4 py-3 text-sm font-bold uppercase tracking-wider transition-colors font-heading flex justify-between items-center ${
                     currentView === item.id
-                      ? "bg-blue-50/60 text-blue-900"
-                      : "text-slate-700 hover:bg-slate-50 hover:text-blue-900"
+                      ? "bg-green-50/60 text-green-900"
+                      : "text-slate-700 hover:bg-slate-50 hover:text-green-900"
                   }`}
                 >
                   <span>{item.label}</span>
@@ -199,8 +209,8 @@ export default function Navbar({
                       <button
                         key={idx}
                         onClick={() => handleNavClick(dropItem.id || item.id)}
-                        className={`block w-full text-left rounded px-4 py-2 text-[13px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-blue-800 transition-colors ${
-                          currentView === dropItem.id ? "text-blue-800 bg-blue-50" : ""
+                        className={`block w-full text-left rounded px-4 py-2 text-[13px] font-semibold text-slate-600 hover:bg-slate-100 hover:text-green-800 transition-colors ${
+                          currentView === dropItem.id ? "text-green-800 bg-green-50" : ""
                         }`}
                       >
                         {dropItem.label}

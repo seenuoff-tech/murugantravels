@@ -69,8 +69,8 @@ export default function FeaturesSection() {
           {/* Right Features */}
           <div className="flex flex-col gap-12 sm:items-center lg:items-start text-left">
             <FeatureCard 
-              icon={<FileText className="w-6 h-6 text-blue-500" />} 
-              iconBg="bg-blue-50"
+              icon={<FileText className="w-6 h-6 text-green-500" />} 
+              iconBg="bg-green-50"
               title="Transparent Policies" 
               desc="Transparency helps everyone in the workforce understand the current state of the business, the strategy, and how every employee can contribute." 
             />

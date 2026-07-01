@@ -22,8 +22,8 @@ export default function Policies({ activePolicyTab, setActivePolicyTab }: Polici
             onClick={() => setActivePolicyTab("privacy")}
             className={`flex items-center gap-2 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border cursor-pointer ${
               activePolicyTab === "privacy"
-                ? "bg-blue-900 border-blue-900 text-white shadow-none"
-                : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+                ? "bg-green-900 border-green-900 text-white shadow-none"
+                : "bg-white border-slate-200 text-slate-600 hover:border-green-900 hover:text-green-900"
             }`}
           >
             <FileText className="h-4 w-4" />
@@ -34,8 +34,8 @@ export default function Policies({ activePolicyTab, setActivePolicyTab }: Polici
             onClick={() => setActivePolicyTab("refund")}
             className={`flex items-center gap-2 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border cursor-pointer ${
               activePolicyTab === "refund"
-                ? "bg-blue-900 border-blue-900 text-white shadow-none"
-                : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+                ? "bg-green-900 border-green-900 text-white shadow-none"
+                : "bg-white border-slate-200 text-slate-600 hover:border-green-900 hover:text-green-900"
             }`}
           >
             <RefreshCw className="h-4 w-4" />
@@ -46,8 +46,8 @@ export default function Policies({ activePolicyTab, setActivePolicyTab }: Polici
             onClick={() => setActivePolicyTab("terms")}
             className={`flex items-center gap-2 rounded px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border cursor-pointer ${
               activePolicyTab === "terms"
-                ? "bg-blue-900 border-blue-900 text-white shadow-none"
-                : "bg-white border-slate-200 text-slate-600 hover:border-blue-900 hover:text-blue-900"
+                ? "bg-green-900 border-green-900 text-white shadow-none"
+                : "bg-white border-slate-200 text-slate-600 hover:border-green-900 hover:text-green-900"
             }`}
           >
             <Scale className="h-4 w-4" />
@@ -144,26 +144,32 @@ export default function Policies({ activePolicyTab, setActivePolicyTab }: Polici
                 
                 <div className="divide-y divide-slate-150">
                   <div className="grid grid-cols-3 p-3 text-slate-600">
-                    <span className="font-semibold">15+ Days prior to travel</span>
-                    <span>10% of Package Cost</span>
+                    <span className="font-semibold">Between 7 to 30 days before departure</span>
+                    <span>10% Cancellation Charges</span>
                     <span className="text-green-600 font-bold">90% Refunded</span>
                   </div>
 
                   <div className="grid grid-cols-3 p-3 text-slate-600">
-                    <span className="font-semibold">7 to 14 Days prior to travel</span>
-                    <span>25% of Package Cost</span>
-                    <span className="text-green-600 font-bold">75% Refunded</span>
+                    <span className="font-semibold">Between 1 to 7 days before departure</span>
+                    <span>10% Cancellation Charges</span>
+                    <span className="text-green-600 font-bold">90% Refunded</span>
                   </div>
 
                   <div className="grid grid-cols-3 p-3 text-slate-600">
-                    <span className="font-semibold">3 to 6 Days prior to travel</span>
-                    <span>50% of Package Cost</span>
+                    <span className="font-semibold">Between 12 Hrs to 24 Hrs from departure</span>
+                    <span>20% Cancellation Charges</span>
+                    <span className="text-green-600 font-bold">80% Refunded</span>
+                  </div>
+
+                  <div className="grid grid-cols-3 p-3 text-slate-600">
+                    <span className="font-semibold">Between 4 Hrs to 12 Hrs from departure</span>
+                    <span>50% Cancellation Charges</span>
                     <span className="text-orange-600 font-bold">50% Refunded</span>
                   </div>
 
                   <div className="grid grid-cols-3 p-3 text-slate-600 bg-orange-50/10">
-                    <span className="font-semibold">Less than 72 Hours / No-Show</span>
-                    <span>100% of Package Cost</span>
+                    <span className="font-semibold">Less than 4 hours from departure</span>
+                    <span>100% Cancellation Charges</span>
                     <span className="text-red-500 font-bold">No Refund</span>
                   </div>
                 </div>
@@ -183,7 +189,7 @@ export default function Policies({ activePolicyTab, setActivePolicyTab }: Polici
               <div className="space-y-2">
                 <h3 className="text-xs font-bold text-stone-900 uppercase tracking-wider">2. Processing of Refund Monies</h3>
                 <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">
-                  All eligible refunds are calculated immediately upon cancellation approval and credited to your originating Bank Account, UPI ID, or credit card within **5 to 7 operational working days**, conforming strictly to RBI directives.
+                  Refund will be processed and credited in 7 working days to the original payment method used.
                 </p>
               </div>
 

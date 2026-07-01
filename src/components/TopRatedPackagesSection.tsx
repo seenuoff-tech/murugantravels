@@ -1,4 +1,5 @@
 import React, { useRef } from 'react';
+import { motion } from "motion/react";
 import { Star, MapPin, Car, ChevronLeft, ChevronRight } from 'lucide-react';
 
 const TOP_RATED_PACKAGES = [
@@ -135,8 +136,12 @@ export default function TopRatedPackagesSection() {
             className="flex gap-5 overflow-x-auto pb-8 pt-4 px-4 sm:px-0 snap-x snap-mandatory"
             style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
-            {TOP_RATED_PACKAGES.map((pkg) => (
-              <div 
+            {TOP_RATED_PACKAGES.map((pkg, index) => (
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
                 key={pkg.id} 
                 className="w-[85vw] sm:w-[320px] lg:w-[340px] snap-start bg-white rounded-3xl overflow-visible shadow-[0_4px_20px_rgb(0,0,0,0.03)] border border-slate-100 flex flex-col h-full group shrink-0"
               >
@@ -186,7 +191,7 @@ export default function TopRatedPackagesSection() {
                     </button>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
           

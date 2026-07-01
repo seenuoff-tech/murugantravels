@@ -11,10 +11,417 @@ const traveller10Img = "/img/TRAVELLER 10 SEATER.jpg";
 
 interface PackageDetailSectionProps {
   packageId: string;
-  onBookNow: (pkg: { type: "package-car"; name: string; id: string }) => void;
+  onBookNow: (pkg: { type: "package-car"; name: string; id: string ; price?: number | string}) => void;
 }
 
 const PACKAGE_DATA: Record<string, any> = {
+  "pkg-navagraha-2days": {
+    title: "Navagraha Temple Package 2 Days",
+    durationLabel: "/ 11 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 15800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 15800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-sedan", name: "SEDAN AC", price: 16800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: sedanImg },
+      { id: "pd-innova", name: "TOYOTA INNOVA AC", price: 20800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: innovaImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 22300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-2 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-4">
+        <ul className="list-disc pl-5 space-y-2 marker:text-slate-400">
+          <li><span className="font-semibold text-slate-700">Day 1 & 2 :</span> Navagraha Temple Package 2 Days itinerary covering all 9 planetary temples with guided rituals.</li>
+        </ul>
+        <div className="pt-2 pl-2">
+          <span className="font-semibold text-slate-800">Cost Including:</span> Vehicle rent , Fuel , Driver Allowance , Parking & Toll Charges.
+        </div>
+      </div>
+    )
+  },
+  "pkg-cbe-temple-west": {
+    title: "Coimbatore Famous Temple Tour (West)",
+    durationLabel: "/ 9 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 4800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 4160.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-sedan", name: "SEDAN AC", price: 5300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: sedanImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 6300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-8">
+        <div>
+          <span className="font-semibold text-slate-900">Visiting Places :</span> Maruthamalai - Lord Murugan Temple Perur -Lord SivaTemple Isha Yoga Centre Vellingiri Adivaram Puliyakulam Vinayagar temple ( Asia's Biggest Statue)
+        </div>
+        
+        <div>
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Alloancwe , Parking &Toll Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-cbe-temple-east": {
+    title: "Coimbatore Historical Temple Tour (East)",
+    durationLabel: "/ 9 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 4800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 4800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-sedan", name: "SEDAN AC", price: 5300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: sedanImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 6300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-4">
+        <div className="grid grid-cols-[120px_1fr] gap-y-1">
+          <div className="font-semibold text-slate-900">Visiting Places</div>
+          <div className="space-y-4">
+            <div>
+              <div className="font-bold text-slate-900">Avinashi Lingeshwara Temple</div>
+              <div className="underline underline-offset-2">Pooja Timings :</div>
+              <div>Temple opening : 5.00 A.M Ushat Kalam : 5.30 - 6.00 A.M Kaala Sandhi : 8.00 - 8.30 A.M Uchikalam : 12.00 - 12.30 P.M Sayarakshai : 5.30 - 6.00 P.M</div>
+            </div>
+            <div>
+              <div className="font-bold text-slate-900">Pariyur amman Temple</div>
+              <div className="underline underline-offset-2">Pooja Timings :</div>
+              <div>Vizha pooja 06:00 A.M Kalai sandhi pooja 09:00 A.M Siru kalai sandhi pooja 10:30 A.M Noon pooja 12.00 P.M Malai kaala pooja 05:00 P.M</div>
+            </div>
+            <div>
+              <div className="font-bold text-slate-900">Bhavani sangameshwarar temple</div>
+              <div className="underline underline-offset-2">Pooja Timings :</div>
+              <div>Morning - 5.00 A.M. to 1.00 P.M. Evening - 4.00 P.M. to 8.30 P.M.</div>
+            </div>
+            <div>
+              <div className="font-bold text-slate-900">Chennimalai Murugan Temple</div>
+              <div className="underline underline-offset-2">Pooja Timings :</div>
+              <div>First Time Pooja 7.00 A.M Morning Pooja 8.00 A.M. Utchi Kala Pooja 12.00 P.M. Saya Raksha Pooja 5.00 P.M. Rakkala Pooja 7.00 P.M. Arthajama Pooja 8.00 P.M</div>
+            </div>
+            <div>
+              <div className="font-bold text-slate-900">Sivanmalai Subramanyaswamy Temple</div>
+              <div className="underline underline-offset-2">Pooja Timings :</div>
+              <div>Vizha Pooja 06:00 A.M Kaala Sandhi Pooja 09:00 A.M Uchchi Kaala Pooja 12:00 Noon Sayaratchi Pooja 06:00 P.M</div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="pt-2">
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking, Toll & Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-cbe-temple-north": {
+    title: "Coimbatore Temple Tour (North)",
+    durationLabel: "/ 9 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 5300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 5150.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-sedan", name: "SEDAN AC", price: 5600.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: sedanImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 6800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-8">
+        <div className="flex gap-4">
+          <span className="font-semibold text-slate-900 whitespace-nowrap">Visiting Places</span>
+          <span className="flex-1">
+            Karamadai Ranganathar temple, Vanabathrakaliamman temple - <br /><br />
+            Mettupalayam, Then Thirupathi, Idukampalayam Anjineyar temple, Bannariamman temple, Bhavanisagar Dam.
+          </span>
+        </div>
+        
+        <div>
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking, Toll & Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-cbe-temple-south": {
+    title: "Coimbatore Temple Tour (South)",
+    durationLabel: "/ 9 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 6200.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 6200.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-sedan", name: "SEDAN AC", price: 6800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: sedanImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 7300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-4">
+        <div className="flex gap-4">
+          <span className="font-semibold text-slate-900 whitespace-nowrap">Visiting Places</span>
+          <span className="flex-1">
+            Palani, Thirumoorthi Hills, Pollachi Masaniamman temple, Aaliyar dam, Eachanari Vinayagar Temple, Mahalakshmi Temple.
+          </span>
+        </div>
+        
+        <div>
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking, Toll & Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-pilgrim-guruvayur": {
+    title: "Coimbatore - Guruvayur - Coimbatore",
+    durationLabel: "/ 12 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 9800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 9800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-innova", name: "TOYOTA INNOVA AC", price: 11800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: innovaImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 13300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg },
+      { id: "pd-traveller-14", name: "TRAVELLER 14 SEATER", price: 18800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: traveller12Img }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-6">
+        <div className="space-y-4">
+          <div className="grid grid-cols-[60px_1fr] gap-4">
+            <div className="text-slate-900">Day 1</div>
+            <div>Vadakkumnathar Temple, Archeological Museum, Arattupuzha temple, Paramekavu Bhagavathy temple, State Museum.</div>
+          </div>
+          <div className="grid grid-cols-[60px_1fr] gap-4">
+            <div className="text-slate-900">Day 2</div>
+            <div className="space-y-4">
+              <div>The Guruvayur Sri Krishna Temple is one of the most important and sacred pilgrim centres in South India.</div>
+              <div>It is called the 'Dwarka of the South', Parthasarathi Temple, Harikanyaka Temple,Chavakkad Beach.</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div className="font-semibold text-slate-900 mb-4">Guruvayur Temple Pooja Timings :</div>
+          <table className="w-full text-left max-w-2xl">
+            <thead>
+              <tr className="border-b border-slate-100">
+                <th className="py-2 font-semibold text-slate-900 w-1/3">Time</th>
+                <th className="py-2 font-semibold text-slate-900">Pooja</th>
+              </tr>
+            </thead>
+            <tbody className="space-y-1">
+              <tr>
+                <td className="py-1.5">3.00am to 3.20am</td>
+                <td className="py-1.5">Nirmalyam</td>
+              </tr>
+              <tr>
+                <td className="py-1.5">3.20am to 3.30am</td>
+                <td className="py-1.5">Thailabhishekam, Vakacharthu, Sankhabhishekam</td>
+              </tr>
+              <tr>
+                <td className="py-1.5">3.30am to 4.15am</td>
+                <td className="py-1.5">Malar Nivedyam, Alankaram</td>
+              </tr>
+              <tr>
+                <td className="py-1.5">4.15am to 4.30am</td>
+                <td className="py-1.5">Usha Nivedyam</td>
+              </tr>
+              <tr>
+                <td className="py-1.5">4.30am to 6.15am</td>
+                <td className="py-1.5">Ethirettu pooja followed by Usha pooja</td>
+              </tr>
+              <tr>
+                <td className="py-1.5 align-top">7.15am to 9.00am</td>
+                <td className="py-1.5">Seeveli,Palabhishekam,Navakabhishekam, Pantheeradi Nivedyam, and Pooja</td>
+              </tr>
+              <tr>
+                <td className="py-1.5">11.30am to 12.30pm</td>
+                <td className="py-1.5">Ucha pooja (The Noon Pooja)</td>
+              </tr>
+              <tr>
+                <td className="py-1.5">4.30pm to 5.00pm</td>
+                <td className="py-1.5">Seeveli</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        
+        <div className="pt-2">
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking, Toll Charges & Interstate Permit Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-pilgrim-thiruvannamalai": {
+    title: "Coimbatore - Thiruvannamalai - Coimbatore",
+    durationLabel: "/ 12 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 13300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 13300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-innova", name: "TOYOTA INNOVA AC", price: 17800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: innovaImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 19800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg },
+      { id: "pd-traveller-14", name: "TRAVELLER 14 SEATER", price: 23200.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: traveller12Img }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-6">
+        <div className="space-y-2">
+          <div className="grid grid-cols-[60px_1fr] gap-4">
+            <div className="text-slate-900">Day 1</div>
+            <div>Coimbatore to Thiruvannamalai Temple.</div>
+          </div>
+          <div className="grid grid-cols-[60px_1fr] gap-4">
+            <div className="text-slate-900">Day 2</div>
+            <div>After dharsan in Thiruvannamalai Temple and back to Coimbatore.</div>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div><span className="font-semibold text-blue-600">Thiruvannamalai</span> - A Divine retreat for weary souls.</div>
+          <p className="text-justify">Temple is an externalized aspect of faith, and it is a place to restore peace and harmony. What great seers have visualized has been made outwardly real in a temple. This temple is safely edifice consecrated to the Lord of Light and other deities, built centuries ago at the foot of the hill to form the seat of worship. The main entrance to the sanctum sanctorum is in the eastern tower, the tallest structure in proportion to the other dimensions of this largest temple forming part of it. The tower rising heavenward is marvelously massive and magnificently majestic one with its imposing structural elegance and inviting architectural excellence and awes people at a distance.</p>
+          <p className="text-justify">Temple is the world's only social hope and the sole promise of peace and harmony; It purifies the society, and looks at the world with the intention of serving it, and strengthening society spiritually uniting people. The temple stands for the eternal, and the great glory of god where people praise the name of god and sing his glory. The temple offers you something you simply cannot get else where.</p>
+        </div>
+
+        <div>
+          <div className="font-semibold text-slate-900 mb-6 text-center">Daily Poojas at Temple</div>
+          <div className="grid grid-cols-2 max-w-sm mx-auto gap-y-6 text-sm">
+            <div className="text-blue-700 font-medium text-center">05.30 AM</div>
+            <div>Ushathkalam</div>
+            
+            <div className="text-blue-700 font-medium text-center">08.00 AM</div>
+            <div>Kalasanthi</div>
+            
+            <div className="text-blue-700 font-medium text-center">10.00 AM</div>
+            <div>Uchikalam</div>
+            
+            <div className="text-blue-700 font-medium text-center">06.00 PM</div>
+            <div>Sayarakshai</div>
+            
+            <div className="text-blue-700 font-medium text-center">08.00 PM</div>
+            <div>IrandamKalam</div>
+            
+            <div className="text-blue-700 font-medium text-center">09.30 PM</div>
+            <div>Artha Jamam</div>
+          </div>
+        </div>
+        
+        <div className="pt-6">
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking & Toll Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-pilgrim-sabarimala": {
+    title: "Coimbatore - Sabarimala - Coimbatore",
+    durationLabel: "/ 12 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 16800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 16800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-innova", name: "TOYOTA INNOVA AC", price: 19800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: innovaImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 20900.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg },
+      { id: "pd-traveller-14", name: "TRAVELLER 14 SEATER", price: 27800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: traveller12Img }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-6">
+        <div className="space-y-2">
+          <div className="grid grid-cols-[60px_1fr] gap-4">
+            <div className="text-slate-900">Day 1</div>
+            <div>Coimbatore to Sabarimala Temple.</div>
+          </div>
+          <div className="grid grid-cols-[60px_1fr] gap-4">
+            <div className="text-slate-900">Day 2</div>
+            <div>After dharsan in Sabarimala Temple and back to Coimbatore.</div>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div className="text-slate-900 font-semibold">Sabarimala Temple , Kerala</div>
+          <p className="text-justify">Sabarimala Sree Dharma Sastha Temple, dedicated to Lord Ayyappa, is the most famous and prominent among all the Sastha temples in Kerala. The temple is situated on a hilltop (about 3000 feet above sea level) named Sabarimala in Pathanamthitta district, which is unique in many respects. The uniqueness gathers its voice, as the temple is open to all, irrespective of caste, creed or religion. An interesting fact is that it is not open throughout the year. It is open for worship only during the days of Mandalapooja, Makaravilakku and Chitra Vishu. It is said that the pilgrims have to follow fasting for 41 days to cleanse their minds before going to Sabarimala. The journey to the temple is to be taken through difficult paths in the forest as the vehicles can go only up to Pampa.</p>
+        </div>
+
+        <div>
+          <div className="font-semibold text-slate-900 mb-4">Call In Emergency :</div>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>Railway Alert, Kerala Police 9846 200 100</li>
+            <li>Highway Alert, Kerala Police 9846 100 100</li>
+            <li>Police Control Room, Pampa 04735 203386</li>
+            <li>Police Control Room, Sannidhanam 04735 202016</li>
+            <li>Police Station, Pampa 04735 203412</li>
+            <li>Police Station, Sannidhanam 04735 202014</li>
+            <li>Highway Police, Pathanamthitta 04735 202101</li>
+            <li>SMS Centre, Kerala Police 9497 900 000</li>
+          </ul>
+        </div>
+        
+        <div className="pt-2">
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking, Toll Charges & Interstate Permit Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-pilgrim-sabarimala-palani": {
+    title: "Coimbatore - Sabarimala - Palani - Coimbatore",
+    durationLabel: "/ 12 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 17800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 17800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-innova", name: "TOYOTA INNOVA AC", price: 21800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: innovaImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 22800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg },
+      { id: "pd-traveller-14", name: "TRAVELLER 14 SEATER", price: 34300.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: traveller12Img }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-6">
+        
+        <div className="grid grid-cols-[140px_1fr] gap-4">
+          <div className="font-semibold text-slate-900 uppercase">SABARIMALA TEMPLE, KERALA</div>
+          <div className="text-justify">Sabarimala Sree Dharma Sastha Temple, dedicated to Lord Ayyappa, is the most famous and prominent among all the Sastha temples in Kerala. The temple is situated on a hilltop (about 3000 feet above sea level) named Sabarimala in Pathanamthitta district, which is unique in many respects. The uniqueness gathers its voice, as the temple is open to all, irrespective of caste, creed or religion. An interesting fact is that it is not open throughout the year. It is open for worship only during the days of Mandalapooja, Makaravilakku and Chitra Vishu. It is said that the pilgrims have to follow fasting for 41 days to cleanse their minds before going to Sabarimala. The journey to the temple is to be taken through difficult paths in the forest as the vehicles can go only up to Pampa.</div>
+        </div>
+
+        <div className="grid grid-cols-[140px_1fr] gap-4">
+          <div className="font-semibold text-slate-900 uppercase">PALANI TEMPLE, TAMILNADU</div>
+          <div className="text-justify">The idol of Palani Andavar is said to have been made of Navapashanam ( a combination of Veeram, Pooram, Rasam, Jathilingam, Kandagam, Gauri Pasanam, Vellai Pasanam, Mridharsingh, Silasat), by a siddhar called Bhogar.</div>
+        </div>
+
+        <div className="grid grid-cols-[140px_1fr] gap-4">
+          <div className="text-slate-900">Day 1</div>
+          <div>Coimbatore to Sabarimala Temple in Kerala and dharsan.</div>
+          
+          <div className="text-slate-900">Day 2</div>
+          <div>After dharsan in Sabarimala and proceed to Palani Temple in Tamil Nadu.</div>
+          
+          <div className="text-slate-900">Day 3</div>
+          <div>After dharsan in Palani Temple and back to Coimbatore.</div>
+        </div>
+
+        <div>
+          <div className="font-semibold text-slate-900 mb-4">Call In Emergency</div>
+          <ul className="list-disc pl-5 space-y-2">
+            <li>Railway Alert, Kerala Police 9846 200 100</li>
+            <li>Highway Alert, Kerala Police 9846 100 100</li>
+            <li>Police Control Room, Pampa 04735 203386</li>
+            <li>Police Control Room, Sannidhanam 04735 202016</li>
+            <li>Police Station, Pampa 04735 203412</li>
+            <li>Police Station, Sannidhanam 04735 202014</li>
+            <li>Highway Police, Pathanamthitta 04735 202101</li>
+            <li>SMS Centre, Kerala Police 9497 900 000</li>
+          </ul>
+        </div>
+        
+        <div className="pt-2">
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowance , Parking, Toll Charges & Interstate Permit Charges.</span>
+        </div>
+      </div>
+    )
+  },
+  "pkg-pilgrim-palani-kanyakumari": {
+    title: "Coimbatore - Palani - Kanyakumari - Rameshwaram - Madurai - Coimbatore",
+    durationLabel: "/ 12 day",
+    cars: [
+      { id: "pd-dzire", name: "SUZUKI DZIRE AC", price: 23800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: dzireImg },
+      { id: "pd-etios", name: "TOYOTA ETIOS AC", price: 23800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: etiosImg },
+      { id: "pd-innova", name: "TOYOTA INNOVA AC", price: 27800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: innovaImg },
+      { id: "pd-crysta", name: "TOYOTA CRYSTA AC", price: 30800.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: crystaImg },
+      { id: "pd-traveller-14", name: "TRAVELLER 14 SEATER", price: 36700.00, miles: "25,100 miles", transmission: "Manual", fuel: "Diesel", seats: "7 + 1 seats", image: traveller12Img }
+    ],
+    tripPlan: (
+      <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-4">
+        
+        <div className="grid grid-cols-[60px_1fr] gap-2">
+          <div className="text-slate-900">Day 1</div>
+          <div>Coimbatore to Palani to Kanyakumari.</div>
+          
+          <div className="text-slate-900">Day 2</div>
+          <div>Kanyakumari to Rameshwaram.</div>
+          
+          <div className="text-slate-900">Day 3</div>
+          <div>Rameshwaram to Madurai to Coimbatore.</div>
+        </div>
+
+        <div className="pt-2">
+          <span className="font-semibold text-slate-900">Cost Including :</span> <span className="font-bold text-slate-900 text-[13px]">Cab Rent , Fuel , Driver Allowances , Parking & Toll Charges.</span>
+        </div>
+      </div>
+    )
+  },
   "pkg-1day-black-thunder": {
     title: "Coimbatore - Black Thunder Water Theme Park - Coimbatore",
     cars: [
@@ -542,7 +949,7 @@ const PACKAGE_DATA: Record<string, any> = {
         
         <div className="font-semibold text-slate-800">Coimbatore - Ooty - Coonoor - Coimbatore</div>
         <p>
-          <span className="font-semibold text-blue-600">Ooty -</span> Ooty Centenary Rose Garden, Lake (Boathouse), Thread Garden, Children Park, Botanical Garden, Dodabetta Peak, Tea Factory, Pine Forest, Kamarajar Dam, 6th Mile, 9th Mile Cine shooting point, Toda settlements (Tribal Village), Golf course, Pykara falls, Pykara lake(Boating) , Wax Museum, Ketti Valley View, MRC Military Camp (Outside View), Sims Park, Dolphin's Nose, Lamb's Rock, Tea Gardens, Nilgiri Mountain Railway.
+          <span className="font-semibold text-green-600">Ooty -</span> Ooty Centenary Rose Garden, Lake (Boathouse), Thread Garden, Children Park, Botanical Garden, Dodabetta Peak, Tea Factory, Pine Forest, Kamarajar Dam, 6th Mile, 9th Mile Cine shooting point, Toda settlements (Tribal Village), Golf course, Pykara falls, Pykara lake(Boating) , Wax Museum, Ketti Valley View, MRC Military Camp (Outside View), Sims Park, Dolphin's Nose, Lamb's Rock, Tea Gardens, Nilgiri Mountain Railway.
         </p>
 
         <div className="pt-6">
@@ -606,7 +1013,7 @@ const PACKAGE_DATA: Record<string, any> = {
         </div>
         
         <div className="pt-2">
-          <div className="font-semibold text-blue-600">Guruvayur, Kerala Local Sight Seeing</div>
+          <div className="font-semibold text-green-600">Guruvayur, Kerala Local Sight Seeing</div>
           <p>The Guruvayur Sri Krishna Temple is one of the most important and sacred pilgrim centres in South India. It is called the 'Dwarka of the South'.</p>
           <p>Parthasarathi Temple, Harikanyaka Temple, Chavakkad Beach</p>
         </div>
@@ -694,7 +1101,7 @@ const PACKAGE_DATA: Record<string, any> = {
       <div className="px-6 pb-6 pt-6 border-t border-slate-100 text-[13px] sm:text-sm text-slate-600 font-sans leading-relaxed space-y-4">
         <div className="font-semibold text-slate-800">Coimbatore - Palani - Kodaikanal - Coimbatore</div>
         <p>
-          <span className="font-semibold text-blue-600">Kodaikanal -</span> Kodaikanal Lake, Coaker's Walk, Pillar Rocks, Bryant Park, Green Valley View, Kurinji Andavar Temple, Silver Cascade Falls, Guna Cave, Berijam Lake is about 20 - 25 kms from kodaikanal inside forest area, Dolphin's Nose, Bear Shola Falls, Shenbaganur Museum
+          <span className="font-semibold text-green-600">Kodaikanal -</span> Kodaikanal Lake, Coaker's Walk, Pillar Rocks, Bryant Park, Green Valley View, Kurinji Andavar Temple, Silver Cascade Falls, Guna Cave, Berijam Lake is about 20 - 25 kms from kodaikanal inside forest area, Dolphin's Nose, Bear Shola Falls, Shenbaganur Museum
         </p>
 
         <div className="pt-6">
@@ -789,12 +1196,12 @@ const PACKAGE_DATA: Record<string, any> = {
         </div>
         
         <div className="pt-2">
-          <div className="font-semibold text-blue-600">Guruvayur, Kerala Local Sight Seeing</div>
+          <div className="font-semibold text-green-600">Guruvayur, Kerala Local Sight Seeing</div>
           <p className="text-fuchsia-500">The Guruvayur Sri Krishna Temple is one of the most important and sacred pilgrim centres in South India. It is called the 'Dwarka of the South', Parthasarathi Temple, Harikanyaka Temple,Chavakkad Beach</p>
         </div>
 
         <div className="pt-2">
-          <div className="font-semibold text-blue-600">Kochi, Kerala Local Sight Seeing</div>
+          <div className="font-semibold text-green-600">Kochi, Kerala Local Sight Seeing</div>
           <p className="text-fuchsia-500">Fort Kochi, Kochi Beach, Cochin Harbour, Museum of Kerala History, Veega Land.</p>
         </div>
 
@@ -821,7 +1228,7 @@ const PACKAGE_DATA: Record<string, any> = {
         <div className="font-semibold text-slate-800">Coimbatore - Wayanad - Coimbatore</div>
         
         <div className="pt-2">
-          <div className="font-semibold text-blue-600">Wayanad, Kerala Local Sight Seeing</div>
+          <div className="font-semibold text-green-600">Wayanad, Kerala Local Sight Seeing</div>
           <p className="text-slate-500">Ananthanatha Swami temple, Muthanga Wildlife Sanctuary, Banasura dam, Begur Wildlife Sanctuary, Chembra Peak, Edakkal Caves, Meenmutty Falls, Kanthapara Falls, Soochipara Falls</p>
         </div>
 
@@ -848,7 +1255,7 @@ const PACKAGE_DATA: Record<string, any> = {
         <div className="font-semibold text-slate-800">Coimbatore - Mysore - Coimbatore</div>
         
         <p className="font-semibold text-slate-900 pt-2 leading-loose">
-          <span className="text-blue-600">Mysore -</span> Mysore Palace, Brindavan Gardens, Chamundi Hills, Mysore Zoo, Lalita Mahal Palace, Rail Museum, Sri Ranganatha Swamy Temple, Datta Peetham, Karanji Lake Nature Park, Tipu Sultan's Palace
+          <span className="text-green-600">Mysore -</span> Mysore Palace, Brindavan Gardens, Chamundi Hills, Mysore Zoo, Lalita Mahal Palace, Rail Museum, Sri Ranganatha Swamy Temple, Datta Peetham, Karanji Lake Nature Park, Tipu Sultan's Palace
         </p>
 
         <div className="pt-6">
@@ -874,7 +1281,7 @@ const PACKAGE_DATA: Record<string, any> = {
         <div className="font-semibold text-slate-800">Coimbatore - Thiruvannamalai - Coimbatore</div>
         
         <div className="pt-2">
-          <span className="font-semibold text-blue-600">Thiruvannamalai</span> <span className="text-slate-500">- A Divine retreat for weary souls.</span>
+          <span className="font-semibold text-green-600">Thiruvannamalai</span> <span className="text-slate-500">- A Divine retreat for weary souls.</span>
         </div>
         
         <p className="text-slate-500 text-justify">
@@ -890,27 +1297,27 @@ const PACKAGE_DATA: Record<string, any> = {
           <table className="w-full max-w-sm mx-auto text-sm text-left">
             <tbody>
               <tr className="border-b border-transparent">
-                <td className="py-2 text-blue-600 font-semibold w-1/2 text-right pr-6">05.30 AM</td>
+                <td className="py-2 text-green-600 font-semibold w-1/2 text-right pr-6">05.30 AM</td>
                 <td className="py-2 text-slate-500 w-1/2 pl-6">Ushathkalam</td>
               </tr>
               <tr className="border-b border-transparent">
-                <td className="py-2 text-blue-600 font-semibold w-1/2 text-right pr-6">08.00 AM</td>
+                <td className="py-2 text-green-600 font-semibold w-1/2 text-right pr-6">08.00 AM</td>
                 <td className="py-2 text-slate-500 w-1/2 pl-6">Kalasanthi</td>
               </tr>
               <tr className="border-b border-transparent">
-                <td className="py-2 text-blue-600 font-semibold w-1/2 text-right pr-6">10.00 AM</td>
+                <td className="py-2 text-green-600 font-semibold w-1/2 text-right pr-6">10.00 AM</td>
                 <td className="py-2 text-slate-500 w-1/2 pl-6">Uchikalam</td>
               </tr>
               <tr className="border-b border-transparent">
-                <td className="py-2 text-blue-600 font-semibold w-1/2 text-right pr-6">06.00 PM</td>
+                <td className="py-2 text-green-600 font-semibold w-1/2 text-right pr-6">06.00 PM</td>
                 <td className="py-2 text-slate-500 w-1/2 pl-6">Sayarakshai</td>
               </tr>
               <tr className="border-b border-transparent">
-                <td className="py-2 text-blue-600 font-semibold w-1/2 text-right pr-6">08.00 PM</td>
+                <td className="py-2 text-green-600 font-semibold w-1/2 text-right pr-6">08.00 PM</td>
                 <td className="py-2 text-slate-500 w-1/2 pl-6">IrandamKalam</td>
               </tr>
               <tr className="border-b border-transparent">
-                <td className="py-2 text-blue-600 font-semibold w-1/2 text-right pr-6">09.30 PM</td>
+                <td className="py-2 text-green-600 font-semibold w-1/2 text-right pr-6">09.30 PM</td>
                 <td className="py-2 text-slate-500 w-1/2 pl-6">Artha Jamam</td>
               </tr>
             </tbody>
@@ -940,11 +1347,11 @@ const PACKAGE_DATA: Record<string, any> = {
         <div className="font-semibold text-slate-800">Coimbatore - Rameshwaram - Madurai - Coimbatore</div>
         
         <p className="font-semibold text-slate-900 pt-2 leading-loose">
-          <span className="text-blue-600">Rameshwaram -</span> <span className="text-slate-500 font-normal">Sri Ramanathaswamy Temple , Dhanushkodi Temple, Hanuman Temple, Kothandaramaswamy Temple , Rama Tirtham (Gandamadana) , Lakshmana Tirtham , The Five-faced Hanuman Temple , Pamban Bridge.</span>
+          <span className="text-green-600">Rameshwaram -</span> <span className="text-slate-500 font-normal">Sri Ramanathaswamy Temple , Dhanushkodi Temple, Hanuman Temple, Kothandaramaswamy Temple , Rama Tirtham (Gandamadana) , Lakshmana Tirtham , The Five-faced Hanuman Temple , Pamban Bridge.</span>
         </p>
 
         <p className="font-semibold text-slate-900 leading-loose">
-          <span className="text-blue-600">Madurai -</span> <span className="text-slate-500 font-normal">Madurai Meenakshi Temple</span>
+          <span className="text-green-600">Madurai -</span> <span className="text-slate-500 font-normal">Madurai Meenakshi Temple</span>
         </p>
 
         <div className="pt-6">
@@ -972,7 +1379,7 @@ const PACKAGE_DATA: Record<string, any> = {
         
         <div className="font-semibold text-slate-800">Coimbatore - Ooty - Coonoor - Coimbatore</div>
         <p>
-          <span className="font-semibold text-blue-600">Ooty -</span> Ooty Centenary Rose Garden, Lake (Boathouse), Thread Garden, Children Park, Botanical Garden, Dodabetta Peak, Tea Factory, Pine Forest, Kamarajar Dam, 6th Mile, 9th Mile Cine shooting point, Toda settlements (Tribal Village), Golf course, Pykara falls, Pykara lake(Boating) , Wax Museum, Ketti Valley View, MRC Military Camp (Outside View), Sims Park, Dolphin's Nose, Lamb's Rock, Tea Gardens, Nilgiri Mountain Railway.
+          <span className="font-semibold text-green-600">Ooty -</span> Ooty Centenary Rose Garden, Lake (Boathouse), Thread Garden, Children Park, Botanical Garden, Dodabetta Peak, Tea Factory, Pine Forest, Kamarajar Dam, 6th Mile, 9th Mile Cine shooting point, Toda settlements (Tribal Village), Golf course, Pykara falls, Pykara lake(Boating) , Wax Museum, Ketti Valley View, MRC Military Camp (Outside View), Sims Park, Dolphin's Nose, Lamb's Rock, Tea Gardens, Nilgiri Mountain Railway.
         </p>
 
         <div className="pt-6">
@@ -3441,7 +3848,7 @@ export default function PackageDetailSection({ packageId, onBookNow }: PackageDe
           {data.cars.map((car: any) => (
             <div
               key={car.id}
-              className="group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-500 border border-slate-100 hover:border-blue-100 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.15)] hover:-translate-y-2"
+              className="group flex flex-col overflow-hidden rounded-3xl bg-white transition-all duration-500 border border-slate-100 hover:border-green-100 hover:shadow-[0_20px_40px_-15px_rgba(37,99,235,0.15)] hover:-translate-y-2"
             >
               {/* Image Section */}
               <div className="relative h-56 bg-white p-4 flex items-center justify-center border-b border-slate-100 rounded-t-3xl">
@@ -3518,8 +3925,8 @@ export default function PackageDetailSection({ packageId, onBookNow }: PackageDe
                     </span>
                   </div>
                   <button
-                    onClick={() => onBookNow({ type: "package-car", name: car.name, id: car.id })}
-                    className="rounded-full bg-slate-900 px-6 py-2.5 text-[12px] font-bold text-white transition-all duration-300 hover:bg-blue-600 hover:shadow-[0_8px_20px_-6px_rgba(37,99,235,0.5)] hover:-translate-y-0.5"
+                    onClick={() => onBookNow({ type: "package-car", name: car.name, id: car.id , price: car.price })}
+                    className="rounded-full bg-slate-900 px-6 py-2.5 text-[12px] font-bold text-white transition-all duration-300 hover:bg-green-600 hover:shadow-[0_8px_20px_-6px_rgba(37,99,235,0.5)] hover:-translate-y-0.5"
                   >
                     Book Now
                   </button>
