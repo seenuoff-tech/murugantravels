@@ -24,6 +24,7 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
   
   const [paymentTo, setPaymentTo] = useState<"driver" | "office">("driver");
   const [paymentType, setPaymentType] = useState<"full" | "partial">("full");
+  const [paymentMethod, setPaymentMethod] = useState<"online" | "bank_transfer">("online");
   const [submitted, setSubmitted] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const { Razorpay } = useRazorpay();
@@ -64,7 +65,13 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
       return;
     }
 
-    if (payableAmount > 0 && Razorpay) {
+    const sendWhatsAppMessage = () => {
+      const text = `*New Booking Request!*\n\n*Package:* ${selectedPackage.name}\n*Name:* ${formData.name}\n*Phone:* ${formData.phone}\n*Email:* ${formData.email}\n*Pickup Date:* ${formData.pickupDate}\n*Pickup Time:* ${formData.pickupTime}\n*Adults:* ${formData.adults}\n*Children:* ${formData.children}\n*Pickup Location:* ${formData.pickupLocation}\n*Drop Location:* ${formData.dropLocation}\n*Payment Method:* ${paymentMethod === 'online' ? 'Online Gateway' : 'Bank Transfer'}\n*Payable Amount:* ₹${payableAmount}`;
+      const encodedText = encodeURIComponent(text);
+      window.open(`https://wa.me/919884845077?text=${encodedText}`, '_blank');
+    };
+
+    if (paymentMethod === "online" && payableAmount > 0 && Razorpay) {
       const options: any = {
         key: "rzp_test_YOUR_KEY_HERE",
         amount: Math.round(payableAmount * 100), // Amount in paise
@@ -74,6 +81,7 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
         handler: (response: any) => {
           console.log("Payment Successful", response);
           setSubmitted(true);
+          sendWhatsAppMessage();
         },
         prefill: {
           name: formData.name,
@@ -92,6 +100,7 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
       rzp.open();
     } else {
       setSubmitted(true);
+      sendWhatsAppMessage();
     }
   };
 
@@ -120,6 +129,18 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
               <p className="text-gray-500 max-w-md">
                 Thank you {formData.name}. Your booking for <strong>{selectedPackage.name}</strong> has been received. We will contact you shortly.
               </p>
+              {paymentMethod === "bank_transfer" && (
+                <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg w-full max-w-md text-sm text-gray-800 text-left space-y-1 mt-4">
+                  <p className="font-bold text-gray-900 mb-2">Please complete your payment:</p>
+                  <p><span className="font-semibold">Bank Name:</span> Federal Bank</p>
+                  <p><span className="font-semibold">Account Name:</span> Murugan Travels</p>
+                  <p><span className="font-semibold">Account Number:</span> 24500200001460</p>
+                  <p><span className="font-semibold">IFSC Code:</span> FDRL0002450</p>
+                  <p><span className="font-semibold">Branch:</span> Chinniyampalayam Branch</p>
+                  <p className="font-bold text-orange-600 mt-2">Amount to pay: ₹{payableAmount.toLocaleString('en-IN', {minimumFractionDigits: 2})}</p>
+                  <p className="text-xs text-gray-500 mt-2">* Please share the payment screenshot on our WhatsApp number (+91 98848 45077).</p>
+                </div>
+              )}
               <button
                 onClick={onClose}
                 className="mt-6 bg-black text-white px-8 py-3 rounded-lg font-semibold hover:bg-gray-800 transition-colors"
@@ -347,6 +368,45 @@ export default function BookingModal({ isOpen, onClose, selectedPackage }: Booki
                     />
                     <span className="text-sm font-bold text-gray-900">Off Payment (20%)</span>
                   </label>
+                </div>
+
+                <div className="pt-2">
+                  <h4 className="font-bold text-gray-900 mb-3">Payment Method</h4>
+                  <div className="flex gap-6 items-center">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input 
+                        type="radio" 
+                        name="paymentMethod" 
+                        value="online" 
+                        checked={paymentMethod === "online"} 
+                        onChange={() => setPaymentMethod("online")}
+                        className="w-4 h-4 text-blue-500 focus:ring-blue-500 border-gray-300"
+                      />
+                      <span className="text-sm font-bold text-gray-900">Online Gateway</span>
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input 
+                        type="radio" 
+                        name="paymentMethod" 
+                        value="bank_transfer" 
+                        checked={paymentMethod === "bank_transfer"} 
+                        onChange={() => setPaymentMethod("bank_transfer")}
+                        className="w-4 h-4 text-blue-500 focus:ring-blue-500 border-gray-300"
+                      />
+                      <span className="text-sm font-bold text-gray-900">Bank Transfer</span>
+                    </label>
+                  </div>
+                  
+                  {paymentMethod === "bank_transfer" && (
+                    <div className="p-4 bg-orange-50 border border-orange-200 rounded-lg mt-4 text-sm text-gray-800 space-y-1">
+                      <p className="font-bold text-gray-900 mb-2">Our Bank Details:</p>
+                      <p><span className="font-semibold">Bank Name:</span> Federal Bank</p>
+                      <p><span className="font-semibold">Account Name:</span> Murugan Travels</p>
+                      <p><span className="font-semibold">Account Number:</span> 24500200001460</p>
+                      <p><span className="font-semibold">IFSC Code:</span> FDRL0002450</p>
+                      <p><span className="font-semibold">Branch:</span> Chinniyampalayam Branch</p>
+                    </div>
+                  )}
                 </div>
 
                 <div className="space-y-1 pt-2">

@@ -13,6 +13,7 @@ import ContactSection from "./components/ContactSection";
 import Policies from "./components/Policies";
 import Footer from "./components/Footer";
 import BookingModal from "./components/BookingModal";
+import Loader from "./components/Loader";
 import LocalTripSection from "./components/LocalTripSection";
 import OutstationDaySection from "./components/OutstationDaySection";
 import OutstationKmSection from "./components/OutstationKmSection";
@@ -64,6 +65,15 @@ export default function App() {
     return () => window.removeEventListener("hashchange", handleHashChange);
   }, []);
 
+  const [isLoading, setIsLoading] = useState(true);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2000);
+    return () => clearTimeout(timer);
+  }, []);
+
   const [policyTab, setPolicyTab] = useState<"privacy" | "refund" | "terms">("privacy");
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [isBookingOpen, setIsBookingOpen] = useState<boolean>(false);
@@ -82,6 +92,10 @@ export default function App() {
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  if (isLoading) {
+    return <Loader />;
+  }
 
   return (
     <div className="min-h-screen bg-white text-slate-800 flex flex-col justify-between font-sans selection:bg-orange-500/20 selection:text-orange-900" id="main-app-container">
